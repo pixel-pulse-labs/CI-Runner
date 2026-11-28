@@ -1,0 +1,17 @@
+name: Example CI Pipeline
+image: ubuntu:24.04
+env:
+  - DEBIAN_FRONTEND=noninteractive
+  - PIPELINE_NAME=example-ci
+secrets:
+  - GITHUB_TOKEN
+  - API_KEY
+steps:
+  - name: Initialize
+    run: 'echo "Starting pipeline: $PIPELINE_NAME" && pwd && ls -la /workspace'
+  - name: Build
+    run: 'echo "Build step running..." && echo "Build artifacts ready"'
+    timeout: 5m
+  - name: Test
+    run: 'echo "Running tests..." && echo "All tests passed"'
+    continue_on_error: false

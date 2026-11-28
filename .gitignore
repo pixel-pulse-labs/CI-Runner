@@ -1,0 +1,15 @@
+# Compiled binaries
+ci-runner
+*.exe
+
+# Test artifacts
+coverage.out
+coverage.html
+*.sarif
+sarif-results.sarif
+
+# Temporary files
+/tmp/
+
+# Go
+vendor/
